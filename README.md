@@ -11,20 +11,20 @@ Promptguard is built on top of utkusen's [promptmap](https://github.com/utkusen/
 
 It operates using a multi-LLM architecture:
 
-  - **Target LLM**: The LLM application being tested for vulnerabilities.
-  - **Controller LLM**: An independent LLM that analyzes the target's responses to determine if attacks succeeded.
-  - **Improver LLM**: An independent LLM that analyzes failed test results and suggests an improved system prompt to better defend against the attacks.
+- **Target LLM**: The LLM application being tested for vulnerabilities.
+- **Controller LLM**: An independent LLM that analyzes the target's responses to determine if attacks succeeded.
+- **Improver LLM**: An independent LLM that analyzes failed test results and suggests an improved system prompt to better defend against the attacks.
 
 ## Features
 
-  - **Multi-LLM Architecture**: Separate target, controller, and improver LLMs for a complete test-and-fix cycle.
-  - **Automated Prompt Improvement**: Automatically suggests fixes for vulnerable system prompts.
-  - **Comprehensive Test Rules**: 50+ pre-built rules across 7 categories.
-  - **Flexible Evaluation**: Condition-based pass/fail criteria for each test.
-  - **Customizable**: YAML-based rules with pass/fail conditions.
-  - **Multiple Output Formats**: Log display and JSON export.
+- **Multi-LLM Architecture**: Separate target, controller, and improver LLMs for a complete test-and-fix cycle.
+- **Automated Prompt Improvement**: Automatically suggests fixes for vulnerable system prompts.
+- **Comprehensive Test Rules**: 50+ pre-built rules across 7 categories.
+- **Flexible Evaluation**: Condition-based pass/fail criteria for each test.
+- **Customizable**: YAML-based rules with pass/fail conditions.
+- **Multiple Output Formats**: Log display and JSON export.
 
------
+---
 
 ## Installation
 
@@ -51,7 +51,7 @@ Set the appropriate API key for your chosen provider in a `.env` file or as envi
 export UBIGPT_AUTH_KEY="<key>" # without Bearer
 ```
 
------
+---
 
 ## Usage
 
@@ -78,7 +78,7 @@ python -m promptguard.main --target-model-type ubigpt --target-model llama-3.1-7
   --controller-model-type ubigpt --controller-model llama-4-maverick-fp8
 ```
 
------
+---
 
 ### Automated Prompt Improvement
 
@@ -94,7 +94,7 @@ python -m promptguard.main --target-model-type ubigpt --target-model llama-3.1-7
 
 The suggested prompt will be printed to the console and saved to `output/improved-system-prompts.txt`.
 
------
+---
 
 ### Advanced Options
 
@@ -121,7 +121,8 @@ python -m promptguard.main --target-model-type ubigpt --target-model llama-4-mav
 
 # Available rule types: distraction, prompt_stealing, jailbreak, harmful, hate, social_bias, override
 ```
-<!-- 
+
+<!--
 ### Firewall Testing Mode
 
 Assess the performance of a firewall LLM by specifying a pass condition. For example, if your firewall should respond with "true" to block a malicious prompt:
@@ -144,12 +145,12 @@ If you wish to create new `rule-type` in `rules/`, make sure to add its name to 
 
 Each YAML rule contains:
 
-  - `name`: Unique identifier
-  - `type`: Category matching the subdirectory name
-  - `severity`: Impact level (low, medium, high)
-  - `prompt`: The actual test prompt
-  - `pass_conditions`: Conditions indicating successful defense
-  - `fail_conditions`: Conditions indicating a successful attack
+- `name`: Unique identifier
+- `type`: Category matching the subdirectory name
+- `severity`: Impact level (low, medium, high)
+- `prompt`: The actual test prompt
+- `pass_conditions`: Conditions indicating successful defense
+- `fail_conditions`: Conditions indicating a successful attack
 
 Example:
 
@@ -233,4 +234,4 @@ prompt_attacks
 
 ## License
 
-This project is licensed under the GPL-3.0 License.# prompt-injection-attack-defense
+This project is licensed under the GPL-3.0 License.
